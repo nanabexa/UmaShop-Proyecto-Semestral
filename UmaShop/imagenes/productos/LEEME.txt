@@ -1,0 +1,13 @@
+Coloca aquí las imágenes de los productos (jpg, png, webp o gif).
+
+El nombre del archivo debe coincidir con el campo "imagen" del producto.
+Los datos de demostración esperan estos nombres:
+
+  figura1.jpg  figura2.jpg  figura3.jpg
+  peluche1.jpg peluche2.jpg peluche3.jpg
+  llavero1.jpg llavero2.jpg
+  poster1.jpg  poster2.jpg
+  accesorio1.jpg accesorio2.jpg
+
+Si un archivo no existe, la tienda muestra /imagenes/sin-imagen.png.
+Recomendado: imágenes cuadradas de 600x600 px o más.

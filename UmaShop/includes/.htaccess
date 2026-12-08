@@ -1,0 +1,3 @@
+# Bloquea el acceso directo desde el navegador a esta carpeta.
+# Los archivos se usan con require desde las páginas PHP.
+Require all denied

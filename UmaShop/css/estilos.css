@@ -1,0 +1,280 @@
+/* =====================================================================
+   css/estilos.css: HOJA DE ESTILOS GLOBAL de UmaShop
+   Se carga en todas las páginas desde includes/header.php.
+
+   1. Variables de color (paleta Umamusume)
+   2. Base (fondo y texto)
+   3. Componentes reutilizables: tarjeta, campo, etiqueta, botones...
+   4. Efectos: tarjeta de producto, carrito lateral, animaciones
+   5. Impresión del pase de retiro
+
+   Las utilidades de Tailwind (márgenes, grid, etc.) siguen en el HTML;
+   aquí solo va lo que se repite en muchas páginas.
+   Modo oscuro: Tailwind pone la clase "dark" en <html>, por eso usamos
+   el selector ".dark .clase".
+   ===================================================================== */
+
+/* ---------- 1. Variables de color ---------- */
+:root {
+    --uma-rosa: #FF6FA5;      /* rosa sakura */
+    --uma-profundo: #E0447F;  /* rosa profundo */
+    --uma-lavanda: #B79CFF;   /* lavanda */
+    --uma-celeste: #6EC6FF;   /* celeste */
+    --uma-morado: #3B2A5E;    /* morado oscuro */
+    --uma-crema: #FFF7FB;     /* fondo crema rosado */
+    --uma-noche: #1A1330;     /* fondo modo oscuro */
+    --uma-tarjeta: #251B3F;   /* tarjetas modo oscuro */
+    --uma-borde: #43336B;     /* bordes modo oscuro */
+
+    --rosa-50: #FDF2F8;
+    --rosa-100: #FCE7F3;
+    --rosa-200: #FBCFE8;
+    --texto: #1E293B;
+    --texto-suave: #64748B;
+    --error: #E11D48;
+}
+
+/* ---------- 2. Base ---------- */
+body {
+    background-color: var(--uma-crema);
+    color: var(--texto);
+}
+.dark body {
+    background-color: var(--uma-noche);
+    color: #F1F5F9;
+}
+
+/* ---------- 3. Componentes ---------- */
+
+/* Caja blanca con borde rosado (se usa en casi todas las pantallas) */
+.tarjeta {
+    background-color: #FFFFFF;
+    border: 1px solid var(--rosa-100);
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.dark .tarjeta {
+    background-color: var(--uma-tarjeta);
+    border-color: var(--uma-borde);
+}
+
+/* Campos de formulario: input, select y textarea */
+.campo {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    background-color: var(--uma-crema);
+    border: 1px solid var(--rosa-200);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--texto);
+}
+.campo:focus {
+    outline: none;
+    border-color: var(--uma-rosa);
+    box-shadow: 0 0 0 2px rgba(255, 111, 165, 0.2);
+}
+.dark .campo {
+    background-color: var(--uma-noche);
+    border-color: var(--uma-borde);
+    color: #F1F5F9;
+}
+
+/* Texto encima de cada campo */
+.etiqueta {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #475569;
+}
+.dark .etiqueta {
+    color: #CBD5E1;
+}
+
+/* Títulos con la fuente Outfit */
+.titulo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    color: var(--texto);
+}
+.dark .titulo {
+    color: #FFFFFF;
+}
+
+/* Texto gris secundario */
+.texto-suave {
+    color: var(--texto-suave);
+}
+.dark .texto-suave {
+    color: #94A3B8;
+}
+
+/* Mensaje de error debajo de un campo */
+.error-campo {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--error);
+}
+.dark .error-campo {
+    color: #FDA4AF;
+}
+
+/* Etiqueta redondeada pequeña (estado, contador) */
+.chip {
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+}
+
+/* Botones: estilo común.
+   En los colores usamos "button.btn-..." porque Tailwind (preflight) deja
+   transparentes los <button type="submit"> y necesitamos más prioridad. */
+.btn-primario,
+.btn-secundario,
+.btn-oscuro,
+a.btn-peligro,
+button.btn-peligro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.btn-primario:disabled,
+.btn-secundario:disabled,
+.btn-oscuro:disabled,
+.btn-peligro:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Botón principal rosa */
+a.btn-primario,
+button.btn-primario {
+    background-color: var(--uma-rosa);
+    color: #FFFFFF;
+    box-shadow: 0 4px 6px -1px rgba(255, 111, 165, 0.25), 0 2px 4px -2px rgba(255, 111, 165, 0.25);
+}
+a.btn-primario:hover:not(:disabled),
+button.btn-primario:hover:not(:disabled) {
+    background-color: var(--uma-profundo);
+}
+
+/* Botón secundario rosa claro */
+a.btn-secundario,
+button.btn-secundario {
+    background-color: var(--rosa-50);
+    color: var(--uma-morado);
+}
+a.btn-secundario:hover,
+button.btn-secundario:hover {
+    background-color: var(--rosa-100);
+}
+.dark .btn-secundario {
+    background-color: var(--uma-morado);
+    color: var(--rosa-100);
+}
+.dark .btn-secundario:hover {
+    background-color: var(--uma-borde);
+}
+
+/* Botón morado oscuro (acciones de administrador) */
+a.btn-oscuro,
+button.btn-oscuro {
+    background-color: var(--uma-morado);
+    color: #FFFFFF;
+}
+a.btn-oscuro:hover,
+button.btn-oscuro:hover {
+    background-color: #2C1F48;
+}
+
+/* Botón rojo suave (salir, eliminar) */
+a.btn-peligro,
+button.btn-peligro {
+    background-color: #FFF1F2;
+    color: var(--error);
+}
+a.btn-peligro:hover,
+button.btn-peligro:hover {
+    background-color: #FFE4E6;
+}
+.dark .btn-peligro {
+    background-color: rgba(76, 5, 25, 0.4);
+    color: #FDA4AF;
+}
+
+/* ---------- 4. Efectos ---------- */
+
+/* Tarjeta de producto: se eleva al pasar el mouse */
+.card-product {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card-product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -10px rgba(255, 111, 165, 0.30), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Carrito lateral: entra desde la derecha */
+.drawer-open {
+    transform: translateX(0%);
+}
+.drawer-closed {
+    transform: translateX(100%);
+}
+
+/* Barra horizontal sin scrollbar visible (categorías en móvil) */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Flotación suave del producto destacado */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+.animate-float {
+    animation: flotar 4s ease-in-out infinite;
+}
+
+/* ---------- 5. Impresión: solo se ve el pase de retiro ---------- */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #pase-imprimible,
+    #pase-imprimible * {
+        visibility: visible;
+    }
+    #pase-imprimible {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    /* En modo oscuro forzamos texto oscuro para que se lea en papel */
+    .dark #pase-imprimible * {
+        color: #1E293B !important;
+    }
+}
