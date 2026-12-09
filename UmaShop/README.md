@@ -27,7 +27,7 @@ Proyecto semestral de **Ingeniería Web** – Universidad Tecnológica de Panam�
    - Pestaña **Importar** → selecciona `umashop/sql/umashop.sql` → **Continuar**.
    - Se crea la base `umashop` con tablas y datos de demostración (el script borra y recrea la base si ya existía).
 4. **Configurar**:
-   - Copia `config/config.ejemplo.php` y renómbralo a `config/config.php`.
+   - Revisa el archivo config y verifica que tu usuario y contraseña sean los correctos.
    - Si tu MySQL tiene contraseña o usas otra carpeta, edita `DB_USUARIO`, `DB_CLAVE` y `URL_BASE`.
    - `config.php` no se sube al repositorio (está en `.gitignore`): nunca entregues credenciales personales.
 5. **Ejecutar**: abre <http://localhost/umashop/>.

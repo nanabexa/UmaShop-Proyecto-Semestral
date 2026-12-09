@@ -7,7 +7,7 @@
 // Si no existe config.php mostramos una ayuda en vez de un error raro.
 if (!file_exists(__DIR__ . '/config.php')) {
     http_response_code(500);
-    die('Falta el archivo config/config.php. Copia config/config.ejemplo.php como config.php y edita tus datos.');
+    die('Falta el archivo config/config.php.');
 }
 require_once __DIR__ . '/config.php';
 
