@@ -27,9 +27,8 @@ Proyecto semestral de **Ingeniería Web** – Universidad Tecnológica de Panam�
    - Pestaña **Importar** → selecciona `umashop/sql/umashop.sql` → **Continuar**.
    - Se crea la base `umashop` con tablas y datos de demostración (el script borra y recrea la base si ya existía).
 4. **Configurar**:
-   - Copia `config/config.ejemplo.php` y renómbralo a `config/config.php`.
+   - Verifica que el archivo `config/config.php` contenga las credenciales correctas.
    - Si tu MySQL tiene contraseña o usas otra carpeta, edita `DB_USUARIO`, `DB_CLAVE` y `URL_BASE`.
-   - `config.php` no se sube al repositorio (está en `.gitignore`): nunca entregues credenciales personales.
 5. **Ejecutar**: abre <http://localhost/umashop/>.
 
 > Si ves el mensaje *"Falta el archivo config/config.php"*, revisa el paso 4.
@@ -46,9 +45,9 @@ El **visitante** es cualquier persona sin sesión: ve el catálogo y llena el ca
 
 ## 4. Imágenes de productos
 
-- Cada producto tiene un campo `imagen` con **solo el nombre del archivo** (ej. `figura1.jpg`).
+- Cada producto tiene un campo `imagen` con **solo el nombre del archivo** (ej. `fumotachyon.jpg`, `nendorudolf.png`).
 - Copia tus imágenes en `imagenes/productos/` con ese mismo nombre.
-- Los datos demo esperan: `figura1-3.jpg`, `peluche1-3.jpg`, `llavero1-2.jpg`, `poster1-2.jpg`, `accesorio1-2.jpg` (ver `imagenes/productos/LEEME.txt`).
+- Los productos actuales esperan los siguientes archivos: `fumotachyon.jpg`, `kotobukiyataishin.png`, `kuripannature&tannhauser.png`, `nendorudolf.png`, `pincarat.png`, `postercingray.png`, `posterkitasan.png`, `totebagtopgun.png`, `triotrychronogenesis.png`, `wheatloavesgentildonna.png`, `wheatloavesstego.png` y `yurugaooguri&tamamo.png` (ver `imagenes/productos/LEEME.txt`).
 - Si el archivo no existe o el campo está vacío, se muestra `imagenes/sin-imagen.png`.
 - Para cambiar la imagen de un producto: **Panel Admin → Inventario → Editar → "Archivo de imagen"**.
 
@@ -99,19 +98,15 @@ Cada página sigue el mismo patrón: **1) incluye `inicio.php` → 2) valida per
 Documentación completa en [`docs/API.md`](docs/API.md). Colección de Postman en
 [`docs/UmaShop.postman_collection.json`](docs/UmaShop.postman_collection.json) (Postman → *Import*).
 
-## 8. Pruebas
 
-- Casos de prueba: [`docs/casos_de_prueba.md`](docs/casos_de_prueba.md)
-- Trazabilidad RF → caso de uso → pantalla → archivo → prueba: [`docs/trazabilidad.md`](docs/trazabilidad.md)
-
-## 9. Notas para PhpStorm / VS Code
+## 8. Notas para PhpStorm / VS Code
 
 - `$pdo` se crea en `config/conexion.php` y llega a cada página por `require_once`. Algunos editores no siguen ese
   `require` y marcan *"Undefined variable $pdo"*; por eso cada página tiene el comentario `/** @var PDO $pdo */`.
 - Los avisos *"Typo: In word ..."* son del corrector en inglés (el código está en español). En PhpStorm:
   *Settings → Editor → Natural Languages → +* y agrega **Español**.
 
-## 10. Limitaciones conocidas
+## 9. Limitaciones conocidas
 
 - No hay pago en línea: se paga al retirar (decisión de alcance).
 - El "código visual" del pase es decorativo; el dato válido es el código `ENT-XXXXXX`.
