@@ -42,9 +42,10 @@ require __DIR__ . '/includes/header.php';
 
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center py-4 border-b border-pink-100 dark:border-uma-borde">
                 <div class="sm:col-span-5 flex flex-col items-center justify-center bg-white dark:bg-uma-noche p-3 rounded-2xl border border-pink-100 dark:border-uma-borde">
-                    <!-- Dibujo decorativo generado por js/app.js a partir del código -->
-                    <div class="w-28 h-28" data-qr="<?= e($o['codigo_retiro']) ?>"></div>
-                    <span class="text-[10px] font-mono text-slate-400 mt-1">CÓDIGO VISUAL</span>
+                    <!-- Espacio reservado para imagen -->
+                    <div class="w-28 h-28 flex items-center justify-center overflow-hidden rounded-xl bg-pink-50/50 dark:bg-uma-morado/20">
+                         <img src="<?= url('/imagenes/orden/specialweektypng.png') ?>" alt="Pase UmaShop" class="w-full h-full object-contain"> -->
+                    </div>
                 </div>
                 <div class="sm:col-span-7 space-y-2 text-sm">
                     <div>
@@ -78,11 +79,8 @@ require __DIR__ . '/includes/header.php';
                         </li>
                     <?php endforeach; ?>
                 </ul>
-                <div class="w-full h-11 bg-white border border-slate-200 rounded-xl px-3 py-1.5" data-barras="<?= e($o['codigo_retiro']) ?>"></div>
                 <p class="text-[11px] text-center texto-suave">Presenta este pase y una identificación en el local de UmaShop.</p>
             </div>
-        </div>
-    </div>
 
     <?php if (es_admin() && $o['estado'] === 'Pendiente'): ?>
         <form action="<?= url('admin/ordenes.php') ?>" method="post" class="mt-4 no-print">

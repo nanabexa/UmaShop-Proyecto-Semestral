@@ -19,8 +19,8 @@ $categorias = obtener_categorias($pdo);
 $productos = buscar_productos($pdo, $buscar, $categoria, $orden);
 $destacado = buscar_productos($pdo, '', 0, 'precio_desc')[0] ?? null;
 
-// Iconos para las categorías (solo decoración)
-$iconos = ['Figuras' => '🏆', 'Peluches' => '🧸', 'Llaveros' => '🔑', 'Pósters' => '🖼️', 'Accesorios' => '🎀'];
+
+
 
 // Arma la URL del catálogo conservando los filtros actuales
 function url_catalogo($cambios)
@@ -82,7 +82,7 @@ require __DIR__ . '/includes/header.php';
                 <a href="<?= url_catalogo(['categoria' => '']) ?>" class="px-4 py-2 rounded-full text-sm shrink-0 transition-all <?= $categoria === 0 ? 'font-bold bg-uma-morado text-white' : 'font-semibold bg-white dark:bg-uma-tarjeta text-slate-600 dark:text-slate-300 hover:bg-pink-50 border border-pink-200/80 dark:border-uma-borde' ?>">Todos</a>
                 <?php foreach ($categorias as $cat): ?>
                     <a href="<?= url_catalogo(['categoria' => $cat['id']]) ?>" class="px-4 py-2 rounded-full text-sm shrink-0 transition-all <?= $categoria === (int) $cat['id'] ? 'font-bold bg-uma-morado text-white' : 'font-semibold bg-white dark:bg-uma-tarjeta text-slate-600 dark:text-slate-300 hover:bg-pink-50 border border-pink-200/80 dark:border-uma-borde' ?>">
-                        <?= $iconos[$cat['nombre']] ?? '⭐' ?> <?= e($cat['nombre']) ?>
+                        <?= $iconos[$cat['nombre']] ?? '' ?> <?= e($cat['nombre']) ?>
                     </a>
                 <?php endforeach; ?>
             </div>
